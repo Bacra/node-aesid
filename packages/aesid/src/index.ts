@@ -46,7 +46,14 @@ export class AesId {
 				return;
 			}
 
-			const version = +item.version;
+			const version = Math.floor(+item.version);
+
+			// 验证版本号范围：必须在 0-255 之间（UInt8 有效范围）
+			if (version < 0 || version > 255) {
+				debug('invalid version range: %s', version);
+				throw new Error('AES VERSION OUT OF RANGE (0-255): ' + version);
+			}
+
 			if (this.aesKeys[version]) {
 				debug('aes version repeat: %s', version);
 				throw new Error('AES VERSION IS REPEAT,' + version);
