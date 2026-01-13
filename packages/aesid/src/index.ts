@@ -135,13 +135,8 @@ export class AesId {
 	}
 
 	public decrypt(sid: DecryptData, userid?: EncryptData) {
-		const buf = _sidToBuffer(sid);
-
-		const { AES_KEY, IV } = this._getDecryptAesInfo(buf, userid);
-		const decipher = crypto.createDecipheriv('aes-256-cbc', AES_KEY, IV);
-
-		return decipher.update(buf.slice(16 + 3))
-			+ decipher.final('utf8');
+		// 这样
+		return this.decryptToBuffer(sid, userid).toString();
 	}
 
 	public decryptToBuffer(sid: DecryptData, userid?: EncryptData) {
