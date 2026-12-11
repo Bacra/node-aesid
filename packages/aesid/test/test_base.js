@@ -1,6 +1,6 @@
 const expect = require('expect.js');
 const { AesId } = require('../');
-const debug = require('debug')('aesid:test_base');
+const debug = require('util').debuglog('aesid');
 
 describe('#base', () => {
 	describe('#base', () => {

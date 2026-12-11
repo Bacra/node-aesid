@@ -1,5 +1,7 @@
 import crypto from 'crypto';
-const debug = require('debug')('aesid');
+import { debuglog } from 'util';
+
+const debug = debuglog('aesid');
 
 export const version = require('../package.json').version;
 
